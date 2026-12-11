@@ -60,3 +60,20 @@ jobs:
         with:
           files: InfoPanel-win-x64.zip
           generate_release_notes: true
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: InfoPanel-win-x64.zip
+          name: InfoPanel ${{ github.ref_name }}
+          body: |
+            ## 更新内容
+
+            - GitHub Actions による自動ビルド
+            - 本家1.4.0Previw4対する#169,#182,#183のPRを取り込んだものをリリース
+
+            ## ダウンロード
+
+            InfoPanel-win-x64.zip をダウンロードしてください。
+          generate_release_notes: false
